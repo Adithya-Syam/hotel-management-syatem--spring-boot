@@ -1,0 +1,113 @@
+@startuml
+class HotelManagementSystem.Guest {
+- int id
+- String name
+- String email
+- int discount
++ int getId()
++ String getName()
++ String getEmail()
++ int getDiscount()
++ void setId(int)
++ void setName(String)
++ void setEmail(String)
++ void setDiscount(int)
++ void print()
+}
+class HotelManagementSystem.Employee {
+- int id
+- String name
+- double salary
+- String job
++ int getId()
++ String getName()
++ double getSalary()
++ String getJob()
++ void setId(int)
++ void setName(String)
++ void setSalary(double)
++ void setJob(String)
++ void print()
+}
+class HotelManagementSystem.ReservationsController {
+- {static} DateTimeFormatter formatter
++ {static} void createNewReservation(ArrayList<Guest>,ArrayList<Room>,ArrayList<Reservation>,Scanner)
++ {static} void showAllReservations(ArrayList<Reservation>,Scanner)
++ {static} void getReservationbyGuestName(ArrayList<Reservation>,Scanner)
++ {static} void getReservationbyGuestId(ArrayList<Reservation>,Scanner)
++ {static} void editReservation(ArrayList<Guest>,ArrayList<Room>,ArrayList<Reservation>,Scanner)
++ {static} void payReservation(ArrayList<Reservation>,Scanner)
+}
+class HotelManagementSystem.EmployeesController {
++ {static} void addNewEmployee(ArrayList<Employee>,Scanner)
++ {static} void showAllEmployees(ArrayList<Employee>)
++ {static} void editEmployeeData(ArrayList<Employee>,Scanner)
+}
+class HotelManagementSystem.RoomsController {
++ {static} void addNewRoom(ArrayList<Room>,Scanner)
++ {static} void showAllRooms(ArrayList<Room>)
++ {static} void editRoom(ArrayList<Room>,Scanner)
++ {static} Room getRoomById(int,ArrayList<Room>)
+}
+class HotelManagementSystem.Main {
+- {static} ArrayList<Room> rooms
+- {static} ArrayList<Guest> guests
+- {static} ArrayList<Employee> employees
+- {static} ArrayList<Reservation> reservations
++ {static} void main(String[])
+}
+class HotelManagementSystem.Reservation {
+- LocalDate arrivalDate
+- LocalDate departureDate
+- double price
+- String status
+- Guest guest
+- Room room
+- DateTimeFormatter formatter
++ LocalDate getArrivalDate()
++ String getArrivalDatetoString()
++ LocalDate getDepartureDate()
++ String getDepartureDatetoString()
++ double getPrice()
++ String getStatus()
++ Guest getGuest()
++ Room getRoom()
++ void setArrivalDate(LocalDate)
++ void setDepartureDate(LocalDate)
++ void setPrice(double)
++ void setStatus(String)
++ void setGuest(Guest)
++ void setRoom(Room)
++ void print()
+}
+class HotelManagementSystem.Room {
+- int id
+- int floor
+- int capacity
+- String type
+- String description
+- double price
+- ArrayList<String> reservedDates
++ int getId()
++ int getFloor()
++ int getCapacity()
++ String getType()
++ String getDescription()
++ double getPrice()
++ void setId(int)
++ void setFloor(int)
++ void setCapacity(int)
++ void setType(String)
++ void setDescription(String)
++ void setPrice(double)
++ void Reserve(LocalDate,LocalDate)
++ boolean isReserved(LocalDate,LocalDate)
++ void print()
+}
+class HotelManagementSystem.GuestsController {
++ {static} void addNewGuest(ArrayList<Guest>,Scanner)
++ {static} void showAllGuests(ArrayList<Guest>)
++ {static} void searchGuestByName(ArrayList<Guest>,Scanner)
++ {static} void editGuest(ArrayList<Guest>,Scanner)
+}
+@enduml

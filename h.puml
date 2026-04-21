@@ -1,0 +1,9 @@
+@startuml
+class HotelManagementSystem.Main {
+- {static} ArrayList<Room> rooms
+- {static} ArrayList<Guest> guests
+- {static} ArrayList<Employee> employees
+- {static} ArrayList<Reservation> reservations
++ {static} void main(String[])
+}
+@enduml

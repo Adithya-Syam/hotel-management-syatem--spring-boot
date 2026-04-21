@@ -1,0 +1,9 @@
+target/
+bin/
+.settings/
+.idea/
+.vscode/
+.classpath
+.project
+pom.xml.bak
+*.class
